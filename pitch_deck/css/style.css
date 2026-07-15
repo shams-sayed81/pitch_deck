@@ -1,0 +1,1451 @@
+/* ==========================================================================
+   VoltLuxe Market Pitch Deck - Premium CSS Design System
+   ========================================================================== */
+
+/* Typography & Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Spacing System (8px Grid) */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-20: 20px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-40: 40px;
+    --space-48: 48px;
+    --space-64: 64px;
+
+    /* Border Radii */
+    --radius-xs: 8px;
+    --radius-s: 12px;
+    --radius-m: 16px;
+    --radius-l: 20px;
+    --radius-xl: 24px;
+    --radius-xxl: 28px;
+
+    /* Premium Color Palette (Dark Neon Aesthetic) */
+    --bg-color: #080b10;
+    --surface-color: #111723;
+    --surface-glass: rgba(17, 23, 35, 0.65);
+    --card-color: #1a2232;
+    --card-glass: rgba(26, 34, 50, 0.45);
+    --border-color: #26334d;
+    --border-glass: rgba(255, 255, 255, 0.08);
+    
+    --primary-color: #00f2fe; /* Glowing Cyan */
+    --secondary-color: #7f00ff; /* Glowing Deep Purple */
+    --accent-color: #4facfe; /* Electric Blue */
+    --gold-color: #ffd700;
+    
+    --text-primary: #ffffff;
+    --text-secondary: #90a4ae;
+    --text-muted: #607d8b;
+    
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --error-color: #ef4444;
+
+    /* Gradients */
+    --primary-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    --purple-gradient: linear-gradient(135deg, var(--secondary-color) 0%, #e100ff 100%);
+    --dark-gradient: linear-gradient(180deg, #0f172a 0%, var(--bg-color) 100%);
+    --glass-border-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+    
+    /* Glow Shadows */
+    --glow-cyan: 0 8px 32px rgba(0, 242, 254, 0.25);
+    --glow-purple: 0 8px 32px rgba(127, 0, 255, 0.25);
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+    /* Animation Timings */
+    --transition-slow: 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+    --transition-medium: 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    --transition-fast: 0.2s ease;
+}
+
+/* ==========================================================================
+   Base & Reset Styles
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for inner content scrollable panels */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* ==========================================================================
+   Deck Layout & Structure
+   ========================================================================== */
+.deck-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slides-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    transition: transform var(--transition-slow);
+}
+
+.slide {
+    flex-shrink: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: var(--space-48) var(--space-64);
+    opacity: 0.15;
+    transform: scale(0.96) translateZ(0);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+    background: radial-gradient(circle at 80% 20%, rgba(127, 0, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(0, 242, 254, 0.05) 0%, transparent 40%);
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+}
+
+/* ==========================================================================
+   Navigation Overlays (HUD)
+   ========================================================================== */
+.hud-progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--primary-gradient);
+    width: 0%;
+    z-index: 100;
+    transition: width var(--transition-medium);
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+.hud-controls {
+    position: absolute;
+    bottom: var(--space-24);
+    right: var(--space-32);
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    z-index: 99;
+}
+
+.nav-btn {
+    background: var(--card-glass);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-fast);
+}
+
+.nav-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    transform: translateY(-2px);
+}
+
+.nav-btn:active {
+    transform: translateY(0);
+}
+
+.slide-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-width: 60px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.slide-number span {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.hud-branding {
+    position: absolute;
+    top: var(--space-24);
+    left: var(--space-32);
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    z-index: 99;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hud-branding-logo {
+    width: 28px;
+    height: 28px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: var(--glow-cyan);
+}
+
+.hud-branding-logo::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 16px;
+    height: 16px;
+    background-color: var(--bg-color);
+    border-radius: 50%;
+}
+
+.hud-branding-text {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================================
+   Premium Design Classes
+   ========================================================================== */
+.gradient-text-cyan {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-purple {
+    background: var(--purple-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.orbitron-font {
+    font-family: 'Orbitron', sans-serif;
+}
+
+.glass-card {
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--card-shadow);
+    border-radius: var(--radius-xl);
+    padding: var(--space-24);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.glow-cyan-hover:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-cyan), var(--card-shadow);
+    transform: translateY(-4px);
+}
+
+.glow-purple-hover:hover {
+    border-color: var(--secondary-color);
+    box-shadow: var(--glow-purple), var(--card-shadow);
+    transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   Slide Content Grid Systems
+   ========================================================================== */
+.slide-header {
+    width: 100%;
+    max-width: 1200px;
+    margin-bottom: var(--space-32);
+    align-self: center;
+}
+
+.slide-category {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    margin-bottom: var(--space-8);
+}
+
+.slide-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.slide-body {
+    flex-grow: 1;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    position: relative;
+}
+
+/* ==========================================================================
+   Slide Specific Styles
+   ========================================================================== */
+
+/* Slide 1: Cover Page */
+.cover-layout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+}
+
+.cover-logo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: var(--space-32);
+}
+
+.cover-logo-outer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top-color: var(--primary-color);
+    border-bottom-color: var(--secondary-color);
+    border-radius: 50%;
+    animation: spin 6s linear infinite;
+    box-shadow: var(--glow-cyan);
+}
+
+.cover-logo-inner {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 90px;
+    height: 90px;
+    border: 2px solid transparent;
+    border-left-color: var(--accent-color);
+    border-right-color: var(--gold-color);
+    border-radius: 50%;
+    animation: spin-reverse 4s linear infinite;
+}
+
+.cover-logo-center {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--bg-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    text-shadow: 0 0 10px var(--primary-color);
+}
+
+.cover-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: var(--space-12);
+    text-transform: uppercase;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cover-tagline {
+    font-size: 1.4rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.5;
+    margin-bottom: var(--space-48);
+}
+
+.cover-instruction {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    animation: pulse 2s infinite;
+}
+
+/* Slide 2: Problem / Solution Split Grid */
+.split-grid-50 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-32);
+    width: 100%;
+    height: 100%;
+}
+
+.problem-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+}
+
+.problem-item {
+    display: flex;
+    gap: var(--space-16);
+    align-items: flex-start;
+}
+
+.problem-icon-wrapper {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-s);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.problem-content h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+}
+
+.problem-content p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Slide 3: Solution Grid */
+.solution-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+}
+
+.solution-item {
+    display: flex;
+    gap: var(--space-16);
+    align-items: flex-start;
+}
+
+.solution-icon-wrapper {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--success-color);
+    color: var(--success-color);
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-s);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.solution-content h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+}
+
+.solution-content p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Device frame styles (mock device display) */
+.device-frame-desktop {
+    width: 100%;
+    background: #111;
+    border: 10px solid #222;
+    border-radius: var(--radius-m);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 16/10;
+    max-height: 380px;
+    margin: 0 auto;
+}
+
+.device-frame-desktop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.device-frame-mobile {
+    width: 180px;
+    height: 360px;
+    background: #000;
+    border: 8px solid #222;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.device-frame-mobile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.device-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 12px;
+    background: #222;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    z-index: 10;
+}
+
+/* Slide 4: Interactive Auth Screen */
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-32);
+    width: 100%;
+}
+
+.auth-desc {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.devices-wrapper-side {
+    display: flex;
+    gap: var(--space-20);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Slide 5: Customer Hub & Catalog */
+.catalog-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-32);
+    width: 100%;
+}
+
+.feature-pill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    margin-top: var(--space-20);
+}
+
+.feature-mini-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    padding: var(--space-16);
+    border-radius: var(--radius-m);
+}
+
+.feature-mini-card h4 {
+    font-size: 1rem;
+    color: var(--primary-color);
+    margin-bottom: var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.feature-mini-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Slide 6: Product Details */
+.product-details-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-32);
+    width: 100%;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    margin-top: var(--space-16);
+}
+
+.spec-line {
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: var(--space-6);
+    display: flex;
+    justify-content: space-between;
+}
+
+.spec-line span:first-child {
+    color: var(--text-muted);
+}
+
+.spec-line span:last-child {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Slide 7: AI Assistant Conversational Panel */
+.ai-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr;
+    gap: var(--space-32);
+    width: 100%;
+}
+
+.ai-chat-window {
+    background: #0c0f17;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-l);
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.ai-chat-header {
+    background: var(--surface-color);
+    padding: var(--space-12) var(--space-16);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+}
+
+.ai-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    color: var(--bg-color);
+    font-size: 0.85rem;
+}
+
+.ai-status-text h4 {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.ai-status-text p {
+    font-size: 0.75rem;
+    color: var(--success-color);
+}
+
+.ai-chat-body {
+    flex-grow: 1;
+    padding: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    overflow-y: auto;
+}
+
+.chat-bubble {
+    max-width: 80%;
+    padding: var(--space-10) var(--space-14);
+    border-radius: var(--radius-m);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.chat-bubble.assistant {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+}
+
+.chat-bubble.user {
+    background: var(--accent-color);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-bubble .laptop-card-embed {
+    margin-top: var(--space-8);
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px dashed var(--primary-color);
+    border-radius: var(--radius-s);
+    padding: var(--space-8);
+    display: flex;
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.laptop-card-embed img {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-xs);
+    object-fit: cover;
+}
+
+.ai-chat-input {
+    background: var(--surface-color);
+    padding: var(--space-12);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: var(--space-8);
+}
+
+.ai-chat-input-box {
+    flex-grow: 1;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-s);
+    padding: 0 var(--space-12);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.ai-btn-ask {
+    background: var(--primary-gradient);
+    border: none;
+    color: var(--bg-color);
+    padding: var(--space-8) var(--space-16);
+    border-radius: var(--radius-s);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* Slide 8: Nearby Stores Map Outlet */
+.map-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: var(--space-32);
+    width: 100%;
+}
+
+.outlets-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.outlet-row {
+    background: var(--card-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-m);
+    padding: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.outlet-row:hover, .outlet-row.active {
+    border-color: var(--primary-color);
+    background: rgba(0, 242, 254, 0.02);
+}
+
+.outlet-row.active {
+    box-shadow: var(--glow-cyan);
+}
+
+.outlet-header-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: var(--space-12);
+}
+
+.outlet-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid var(--border-glass);
+    background: var(--card-color);
+}
+
+.outlet-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.outlet-details-header {
+    flex-grow: 1;
+}
+
+.outlet-details-header h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+    color: var(--text-primary);
+}
+
+.outlet-rating {
+    font-size: 0.75rem;
+    color: var(--gold-color);
+    margin: 0;
+}
+
+.outlet-rating .rating-count {
+    color: var(--text-secondary);
+}
+
+.outlet-distance {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.outlet-body-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 1px solid var(--border-glass);
+    padding-top: var(--space-8);
+    margin-top: 4px;
+}
+
+.outlet-info-line {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.outlet-actions {
+    display: none;
+    gap: var(--space-12);
+    margin-top: var(--space-8);
+}
+
+.outlet-row.active .outlet-actions {
+    display: flex;
+}
+
+.btn-outlet-action {
+    flex: 1;
+    padding: var(--space-6) var(--space-12);
+    border-radius: var(--radius-s);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-align: center;
+    border: none;
+    transition: all var(--transition-fast);
+}
+
+.btn-outlet-action.outline {
+    background: transparent;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outlet-action.outline:hover {
+    background: rgba(0, 242, 254, 0.1);
+}
+
+.btn-outlet-action.fill {
+    background: var(--primary-gradient);
+    color: var(--bg-color);
+}
+
+.btn-outlet-action.fill:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+#store-map-img {
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform-origin 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Slide 9: Seller / Admin Dashboard Interactive Panels */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-32);
+    width: 100%;
+}
+
+.dashboard-panel-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+}
+
+.dashboard-tab {
+    background: var(--card-glass);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-m);
+    padding: var(--space-16);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    transition: all var(--transition-fast);
+}
+
+.dashboard-tab:hover, .dashboard-tab.active {
+    border-color: var(--secondary-color);
+    background: rgba(127, 0, 255, 0.05);
+    transform: translateX(4px);
+}
+
+.dashboard-tab.active .tab-icon {
+    color: var(--secondary-color);
+    box-shadow: 0 0 10px rgba(127, 0, 255, 0.2);
+}
+
+.tab-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+}
+
+.tab-text h4 {
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.tab-text p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.dashboard-viewport {
+    height: 380px;
+    width: 100%;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    background: #000;
+    transition: width var(--transition-medium), aspect-ratio var(--transition-medium);
+}
+
+.dashboard-viewport.mobile-mode {
+    width: 180px;
+    height: 380px;
+    aspect-ratio: 1344 / 2992;
+    margin: 0 auto;
+    border-radius: var(--radius-xl);
+    border: 6px solid #222;
+}
+
+.dashboard-viewport img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: opacity var(--transition-fast);
+}
+
+.dashboard-viewport.mobile-mode img {
+    object-fit: contain;
+}
+
+/* Slide 11: Technology Stack Grid */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-20);
+    width: 100%;
+}
+
+.tech-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-24);
+}
+
+.tech-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(0, 242, 254, 0.05);
+    border: 1px solid rgba(0, 242, 254, 0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-color);
+    margin-bottom: var(--space-16);
+    font-size: 1.5rem;
+    box-shadow: var(--glow-cyan);
+}
+
+.tech-card:nth-child(even) .tech-icon {
+    background: rgba(127, 0, 255, 0.05);
+    border: 1px solid rgba(127, 0, 255, 0.15);
+    color: var(--secondary-color);
+    box-shadow: var(--glow-purple);
+}
+
+.tech-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-8);
+    font-family: 'Orbitron', sans-serif;
+}
+
+.tech-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Slide 12: Business Model Grid */
+.biz-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
+    width: 100%;
+}
+
+.biz-card {
+    padding: var(--space-32) var(--space-24);
+    text-align: center;
+}
+
+.biz-metric {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    margin-bottom: var(--space-12);
+}
+
+.biz-card:nth-child(2) .biz-metric {
+    color: var(--secondary-color);
+}
+
+.biz-card:nth-child(3) .biz-metric {
+    color: var(--accent-color);
+}
+
+.biz-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: var(--space-12);
+    color: var(--text-primary);
+}
+
+.biz-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Slide 13: Roadmap Timeline */
+.roadmap-timeline {
+    display: flex;
+    width: 100%;
+    position: relative;
+    padding: var(--space-32) 0;
+}
+
+.roadmap-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--success-color) 33%, var(--primary-color) 66%, var(--border-color) 100%);
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.roadmap-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    padding: 0 var(--space-16);
+}
+
+.roadmap-node {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    border: 3px solid var(--border-color);
+    margin-bottom: var(--space-20);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all var(--transition-fast);
+}
+
+.roadmap-step.completed .roadmap-node {
+    border-color: var(--success-color);
+    background: var(--success-color);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.roadmap-step.active .roadmap-node {
+    border-color: var(--primary-color);
+    background: var(--bg-color);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+}
+
+.roadmap-step.completed .roadmap-node::after {
+    content: '✓';
+    color: var(--bg-color);
+    font-weight: 900;
+    font-size: 0.8rem;
+}
+
+.roadmap-info {
+    text-align: center;
+}
+
+.roadmap-info span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.roadmap-step.active .roadmap-info span {
+    color: var(--primary-color);
+}
+
+.roadmap-info h3 {
+    font-size: 1.05rem;
+    margin: var(--space-4) 0 var(--space-8);
+}
+
+.roadmap-info p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+}
+
+/* Slide 14: Team Grid */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-20);
+    width: 100%;
+}
+
+.team-card {
+    text-align: center;
+    padding: var(--space-24) var(--space-16);
+}
+
+.team-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+    border: 1px solid var(--border-glass);
+    margin: 0 auto var(--space-16);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card:hover .team-avatar {
+    border-color: var(--primary-color);
+    box-shadow: var(--glow-cyan);
+}
+
+.team-card h3 {
+    font-size: 1rem;
+    margin-bottom: var(--space-4);
+}
+
+.team-card p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-12);
+}
+
+.team-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-12);
+    font-size: 0.8rem;
+}
+
+.team-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.team-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Slide 15: Contact / Call to Action */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--space-48);
+    width: 100%;
+}
+
+.contact-action {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-action h2 {
+    font-size: 2.2rem;
+    margin-bottom: var(--space-16);
+}
+
+.contact-action p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: var(--space-32);
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+    background: var(--primary-gradient);
+    border: none;
+    padding: var(--space-16) var(--space-32);
+    border-radius: var(--radius-m);
+    color: var(--bg-color);
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--glow-cyan);
+    transition: all var(--transition-fast);
+    align-self: flex-start;
+}
+
+.contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 242, 254, 0.4);
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
+    justify-content: center;
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+}
+
+.contact-info-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-s);
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-color);
+}
+
+.contact-info-text span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-info-text a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.contact-info-text a:hover {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   Animations & Transitions Keyframes
+   ========================================================================== */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* Slide Transition Animations (driven by script.js) */
+.slide-enter-next {
+    opacity: 0;
+    transform: translateX(100px) scale(0.95);
+}
+
+.slide-enter-prev {
+    opacity: 0;
+    transform: translateX(-100px) scale(0.95);
+}
+
+/* Stagger card load effect */
+.stagger-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.slide.active .stagger-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.slide.active .stagger-in:nth-child(1) { transition-delay: 0.1s; }
+.slide.active .stagger-in:nth-child(2) { transition-delay: 0.2s; }
+.slide.active .stagger-in:nth-child(3) { transition-delay: 0.3s; }
+.slide.active .stagger-in:nth-child(4) { transition-delay: 0.4s; }
+.slide.active .stagger-in:nth-child(5) { transition-delay: 0.5s; }
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .slide {
+        padding: var(--space-32) var(--space-40);
+    }
+    .cover-title {
+        font-size: 3rem;
+    }
+    .slide-title {
+        font-size: 1.8rem;
+    }
+    .split-grid-50, .auth-grid, .catalog-layout, .product-details-layout, .ai-layout, .map-layout, .dashboard-layout, .contact-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-20);
+        overflow-y: auto;
+    }
+    .device-frame-desktop {
+        max-height: 240px;
+    }
+    .tech-grid, .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .biz-grid {
+        grid-template-columns: 1fr;
+    }
+}

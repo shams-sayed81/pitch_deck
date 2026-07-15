@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltLuxe Market - Premium Interactive Pitch Deck</title>
+    <!-- CSS Design System -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HUD Overlay Progress Bar -->
+    <div class="hud-progress-bar"></div>
+
+    <!-- HUD Brand Header -->
+    <div class="hud-branding">
+        <div class="hud-branding-logo"></div>
+        <span class="hud-branding-text">VoltLuxe</span>
+    </div>
+
+    <!-- HUD Controls (Bottom Right Pagination & Navigation) -->
+    <div class="hud-controls">
+        <button class="nav-btn prev" title="Previous Slide (Left Arrow / Scroll Up)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </button>
+        <div class="slide-number"><span>01</span> / <span class="slide-number-total">13</span></div>
+        <button class="nav-btn next" title="Next Slide (Right Arrow / Space / Scroll Down)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Main Deck Container -->
+    <div class="deck-container">
+        <div class="slides-wrapper">
+
+            <!-- ==================== SLIDE 1: COVER ==================== -->
+            <section class="slide">
+                <div class="cover-layout">
+                    <div class="cover-logo-wrapper">
+                        <div class="cover-logo-outer"></div>
+                        <div class="cover-logo-inner"></div>
+                        <div class="cover-logo-center">VL</div>
+                    </div>
+                    <h1 class="cover-title gradient-text-cyan">VoltLuxe Market</h1>
+                    <p class="cover-tagline">A premium, high-end multi-store laptop marketplace designed for elite gamers, creative professionals, and verified merchants.</p>
+                    <div class="cover-instruction">
+                        <span>Scroll Wheel</span>
+                        <span style="color:var(--primary-color);">•</span>
+                        <span>Arrow Keys</span>
+                        <span style="color:var(--primary-color);">•</span>
+                        <span>Touch Swipe</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 2: THE PROBLEM ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Market Disruption</div>
+                    <h2 class="slide-title">The Friction in Premium Tech Acquisition</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="split-grid-50">
+                        <div class="problem-list">
+                            <div class="problem-item glass-card glow-cyan-hover stagger-in">
+                                <div class="problem-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                                </div>
+                                <div class="problem-content">
+                                    <h3>Specification Overwhelm & Choice Paralysis</h3>
+                                    <p>High-ticket laptops pack sophisticated specs (CPUs, GPUs, TGPs, liquid metal cooling). Regular buyers cannot easily map these parameters to their daily editing or gaming workflows.</p>
+                                </div>
+                            </div>
+                            <div class="problem-item glass-card glow-cyan-hover stagger-in">
+                                <div class="problem-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </div>
+                                <div class="problem-content">
+                                    <h3>Retailer Trust & Escrow Fraud Risks</h3>
+                                    <p>Buying high-end devices from unverified third-party sellers online exposes customers to counterfeit units, refurbished scams, and lack of valid warranty verification.</p>
+                                </div>
+                            </div>
+                            <div class="problem-item glass-card glow-cyan-hover stagger-in">
+                                <div class="problem-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                                </div>
+                                <div class="problem-content">
+                                    <h3>Fragmented Marketplace Experiences</h3>
+                                    <p>Customers must browse multiple separate sites to compare prices, verify store stock locally, calculate tax, and check shipping methods. No single platform unifies them.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card stagger-in" style="padding:0; display:flex; justify-content:center; align-items:center; background:none; border:none; box-shadow:none;">
+                            <div class="device-frame-desktop">
+                                <img src="../screenshots/onboarding.png" alt="Onboarding App Screenshot">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 3: THE SOLUTION ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Platform Solution</div>
+                    <h2 class="slide-title">Unifying the Premium Laptop Ecosystem</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="split-grid-50">
+                        <div class="glass-card stagger-in" style="padding:0; display:flex; justify-content:center; align-items:center; background:none; border:none; box-shadow:none;">
+                            <div class="device-frame-desktop">
+                                <img src="../screenshots/login_web.png" alt="VoltLuxe Login Web View">
+                            </div>
+                        </div>
+                        <div class="solution-list">
+                            <div class="solution-item glass-card glow-purple-hover stagger-in">
+                                <div class="solution-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                </div>
+                                <div class="solution-content">
+                                    <h3>AI-Driven Interactive Recommendation</h3>
+                                    <p>An intelligent Conversational Assistant translates workflows into custom hardware configurations, helping buyers find the perfect system inside their budget.</p>
+                                </div>
+                            </div>
+                            <div class="solution-item glass-card glow-purple-hover stagger-in">
+                                <div class="solution-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
+                                <div class="solution-content">
+                                    <h3>Certified Merchant Verification Engine</h3>
+                                    <p>A rigorous approval portal for third-party sellers. Only certified electronics stores can display laptops, ensuring full warranty coverage and verified ratings.</p>
+                                </div>
+                            </div>
+                            <div class="solution-item glass-card glow-purple-hover stagger-in">
+                                <div class="solution-icon-wrapper">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 22"></polygon></svg>
+                                </div>
+                                <div class="solution-content">
+                                    <h3>Adaptive Cross-Platform Framework</h3>
+                                    <p>VoltLuxe dynamically branches its UI. Customers enjoy responsive mobile search, and sellers/admins utilize permanent sidebars and dashboard grids on desktop web.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 4: SECURITY & AUTHENTICATION ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Security Gate</div>
+                    <h2 class="slide-title">Multi-Role Authentication & Onboarding</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="auth-grid">
+                        <div class="auth-desc">
+                            <div class="glass-card glow-cyan-hover stagger-in" style="margin-bottom: var(--space-20);">
+                                <h3 style="color:var(--primary-color); margin-bottom:var(--space-8);">Secure Entry & Auth Guards</h3>
+                                <p>VoltLuxe manages authorization sessions with a dedicated AuthCubit. If a session expires, GoRouter gates automatically redirect navigation back to the login terminal to safeguard user data.</p>
+                            </div>
+                            <div class="glass-card glow-cyan-hover stagger-in">
+                                <h3 style="color:var(--secondary-color); margin-bottom:var(--space-8);">Role-Specific Experience Routing</h3>
+                                <p>During account creation, users specify their status. The routing configuration branches instantly to deliver custom UI models: Customer ShellRoute, Seller console, or Admin dashboard panels.</p>
+                            </div>
+                        </div>
+                        <div class="devices-wrapper-side stagger-in">
+                            <div class="device-frame-mobile">
+                                <div class="device-notch"></div>
+                                <img src="../screenshots/login.png" alt="Login Mobile View">
+                            </div>
+                            <div class="device-frame-mobile">
+                                <div class="device-notch"></div>
+                                <img src="../screenshots/sign up.png" alt="Sign Up Mobile View">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 5: CUSTOMER CATALOG ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Product Overview - Customer</div>
+                    <h2 class="slide-title">Premium Catalog & Advanced Search</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="catalog-layout">
+                        <div class="glass-card stagger-in" style="padding:0; overflow:hidden;">
+                            <div class="device-frame-desktop" style="max-height:330px; border-bottom: 1px solid var(--border-color);">
+                                <img src="../screenshots/user_homescreen_web.png" alt="User Home Web Page">
+                            </div>
+                            <div style="padding:var(--space-16);">
+                                <h4 class="orbitron-font" style="font-size:0.95rem; margin-bottom:4px; color:var(--primary-color);">VoltLuxe Landing Experience</h4>
+                                <p style="font-size:0.8rem; color:var(--text-secondary);">Dynamic promo banners, trending "Hot Deals", category grids (Gaming, Creators, Workstations), and brand listings.</p>
+                            </div>
+                        </div>
+                        <div class="glass-card stagger-in" style="padding:0; overflow:hidden;">
+                            <div class="device-frame-desktop" style="max-height:330px; border-bottom: 1px solid var(--border-color);">
+                                <img src="../screenshots/search_screen_user_web.png" alt="Search Screen Web Page">
+                            </div>
+                            <div style="padding:var(--space-16);">
+                                <h4 class="orbitron-font" style="font-size:0.95rem; margin-bottom:4px; color:var(--accent-color);">Live Search & Multi-Param Filtering</h4>
+                                <p style="font-size:0.8rem; color:var(--text-secondary);">Real-time text query search with advanced sidebar filters (price ranges, CPU/GPU choices, ratings, and sort order parameters).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 6: PRODUCT DETAILS ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Product Details</div>
+                    <h2 class="slide-title">Granular Specifications & Specifications Compare</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="product-details-layout">
+                        <div class="glass-card stagger-in" style="padding:0;">
+                            <div class="device-frame-desktop" style="max-height:340px;">
+                                <img src="../screenshots/product_details_user_web.png" alt="Product Details View">
+                            </div>
+                        </div>
+                        <div class="glass-card glow-cyan-hover stagger-in" style="display:flex; flex-direction:column; justify-content:center;">
+                            <h3 class="orbitron-font" style="font-size:1.25rem; color:var(--primary-color); margin-bottom:var(--space-8);">ASUS ROG Zephyrus G16</h3>
+                            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.45; margin-bottom:var(--space-16);">
+                                VoltLuxe organizes data into detailed specification matrixes including CPU model, RAM speed, GPU VRAM, TGP wattages, and weight calculations.
+                            </p>
+                            <div class="specs-grid">
+                                <div class="spec-line"><span>Processor</span><span>Intel Ultra 9</span></div>
+                                <div class="spec-line"><span>Memory</span><span>32GB LPDDR5X</span></div>
+                                <div class="spec-line"><span>Graphics</span><span>RTX 4090 16GB</span></div>
+                                <div class="spec-line"><span>Display</span><span>QHD+ OLED 240Hz</span></div>
+                            </div>
+                            <div class="feature-mini-card" style="margin-top:var(--space-16); background:rgba(0,242,254,0.05); border-color:rgba(0,242,254,0.15);">
+                                <h4 style="margin:0; font-size:0.9rem; color:#fff;">✓ Side-by-Side Comparison Engine</h4>
+                                <p style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Compare specifications and check store ratings globally before purchasing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 7: AI SHOPPING ASSISTANT ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Product Innovation</div>
+                    <h2 class="slide-title">Conversational AI Shopping Assistant</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="ai-layout">
+                        <div class="ai-chat-window glass-card stagger-in" style="padding:0;">
+                            <div class="ai-chat-header">
+                                <div class="ai-avatar">AI</div>
+                                <div class="ai-status-text">
+                                    <h4>VoltLuxe Assistant</h4>
+                                    <p>Online</p>
+                                </div>
+                            </div>
+                            <div class="ai-chat-body" id="ai-chat-body">
+                                <!-- Dynamic Chat Messages Loaded via script.js -->
+                            </div>
+                            <div class="ai-chat-input">
+                                <div class="ai-chat-input-box">Type a budget, specs, or brand...</div>
+                                <button class="ai-btn-ask">Send</button>
+                            </div>
+                        </div>
+                        <div class="glass-card glow-purple-hover stagger-in" style="display:flex; flex-direction:column; justify-content:center;">
+                            <h3 class="orbitron-font" style="font-size:1.3rem; color:var(--secondary-color); margin-bottom:var(--space-12);">Workload to Spec Translation</h3>
+                            <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.5; margin-bottom:var(--space-20);">
+                                Users don't need to understand complex component names. The AI assistant maps natural language descriptions (e.g. "I want to edit 4K video") directly to hardware recommendations (e.g. RTX 4080 with 32GB RAM).
+                            </p>
+                            <div class="feature-pill-grid">
+                                <div class="feature-mini-card">
+                                    <h4>⚡ Quick Match</h4>
+                                    <p>Finds matching inventory models from certified stores in milliseconds.</p>
+                                </div>
+                                <div class="feature-mini-card">
+                                    <h4>🛒 Direct Purchase</h4>
+                                    <p>Recommends items and lets buyers click to checkout immediately.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 8: STORE LOCATOR ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Store Finder</div>
+                    <h2 class="slide-title">Nearby Stores & Escrow Outlets Finder</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="map-layout">
+                        <div class="outlets-list stagger-in">
+                            <!-- Alpha Electronics -->
+                            <div class="outlet-row" data-store="alpha">
+                                <div class="outlet-header-row">
+                                    <div class="outlet-avatar">
+                                        <img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100" alt="Alpha Electronics">
+                                    </div>
+                                    <div class="outlet-details-header">
+                                        <h4>Alpha Electronics</h4>
+                                        <p class="outlet-rating">★ 4.8 <span class="rating-count">(320 reviews)</span></p>
+                                    </div>
+                                    <div class="outlet-distance">1.2 miles</div>
+                                </div>
+                                <div class="outlet-body-details">
+                                    <p class="outlet-info-line">📍 120 Broadway, New York, NY 10271</p>
+                                    <p class="outlet-info-line">🕒 Open: 9:00 AM - 9:00 PM</p>
+                                    <p class="outlet-info-line">📞 +1 (212) 555-0199</p>
+                                    <div class="outlet-actions">
+                                        <button class="btn-outlet-action outline">View Store</button>
+                                        <button class="btn-outlet-action fill">▲ Directions</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nexus Tech Store -->
+                            <div class="outlet-row active" data-store="nexus">
+                                <div class="outlet-header-row">
+                                    <div class="outlet-avatar">
+                                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="Nexus Tech Store">
+                                    </div>
+                                    <div class="outlet-details-header">
+                                        <h4>Nexus Tech Store</h4>
+                                        <p class="outlet-rating">★ 4.6 <span class="rating-count">(145 reviews)</span></p>
+                                    </div>
+                                    <div class="outlet-distance">2.8 miles</div>
+                                </div>
+                                <div class="outlet-body-details">
+                                    <p class="outlet-info-line">📍 45 Rockefeller Plaza, New York, NY 10111</p>
+                                    <p class="outlet-info-line">🕒 Open: 10:00 AM - 8:00 PM</p>
+                                    <p class="outlet-info-line">📞 +1 (212) 555-0211</p>
+                                    <div class="outlet-actions">
+                                        <button class="btn-outlet-action outline">View Store</button>
+                                        <button class="btn-outlet-action fill">▲ Directions</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Matrix Systems -->
+                            <div class="outlet-row" data-store="matrix">
+                                <div class="outlet-header-row">
+                                    <div class="outlet-avatar">
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Matrix Systems">
+                                    </div>
+                                    <div class="outlet-details-header">
+                                        <h4>Matrix Systems</h4>
+                                        <p class="outlet-rating">★ 4.4 <span class="rating-count">(98 reviews)</span></p>
+                                    </div>
+                                    <div class="outlet-distance">4.5 miles</div>
+                                </div>
+                                <div class="outlet-body-details">
+                                    <p class="outlet-info-line">📍 58 Fulton St, New York, NY 10038</p>
+                                    <p class="outlet-info-line">🕒 Open: 10:00 AM - 7:00 PM</p>
+                                    <p class="outlet-info-line">📞 +1 (212) 555-0344</p>
+                                    <div class="outlet-actions">
+                                        <button class="btn-outlet-action outline">View Store</button>
+                                        <button class="btn-outlet-action fill">▲ Directions</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card stagger-in" style="padding:0; overflow:hidden;">
+                            <div class="device-frame-desktop" style="max-height:380px;">
+                                <img src="../screenshots/find_nearby_stores_user_web.png" id="store-map-img" alt="Store Locator Interface" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 9: SELLER MANAGEMENT CONSOLE ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Product Overview - Seller</div>
+                    <h2 class="slide-title">The Seller Portal: Inventory & Order Invoices</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="dashboard-layout">
+                        <div class="dashboard-panel-tabs seller-tabs-container stagger-in">
+                            <div class="dashboard-tab active" data-image="../screenshots/seller_dashboard_web.png">
+                                <div class="tab-icon">📊</div>
+                                <div class="tab-text">
+                                    <h4>Store Sales KPIs</h4>
+                                    <p>Track revenues, daily orders, and client ratings.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-tab" data-image="../screenshots/seller_inventory_catalog.png">
+                                <div class="tab-icon">📦</div>
+                                <div class="tab-text">
+                                    <h4>Inventory Manager</h4>
+                                    <p>List stock count, adjust laptop pricing, add new models.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-tab" data-image="../screenshots/seller dashboard.png" data-mobile="true">
+                                <div class="tab-icon">📱</div>
+                                <div class="tab-text">
+                                    <h4>Mobile Seller View</h4>
+                                    <p>Manage order alerts, invoices, coupons on-the-go.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-viewport glass-card stagger-in" style="padding:0;">
+                            <img src="../screenshots/seller_dashboard_web.png" id="seller-viewport-img" alt="Seller Console View">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 10: ADMIN DASHBOARD ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Product Overview - Admin</div>
+                    <h2 class="slide-title">The Central Administrator Operations Hub</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="dashboard-layout">
+                        <div class="dashboard-panel-tabs admin-tabs-container stagger-in">
+                            <div class="dashboard-tab active" data-image="../screenshots/admin_dashboard_web.png">
+                                <div class="tab-icon">📈</div>
+                                <div class="tab-text">
+                                    <h4>Marketplace Overview</h4>
+                                    <p>Moderate store registrations, platform-wide stats.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-tab" data-image="../screenshots/category_brand_management_web.png">
+                                <div class="tab-icon">🏷️</div>
+                                <div class="tab-text">
+                                    <h4>Taxonomy & Tag Manager</h4>
+                                    <p>Adjust categories, edit brand listing tags.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-tab" data-image="../screenshots/financial_reports_admin_web.png">
+                                <div class="tab-icon">💸</div>
+                                <div class="tab-text">
+                                    <h4>Revenue & Fee Controls</h4>
+                                    <p>Vary platform tax parameters, standard shipping fees.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-tab" data-image="../screenshots/admin_staff_management.png">
+                                <div class="tab-icon">🛡️</div>
+                                <div class="tab-text">
+                                    <h4>User Audits & Moderation</h4>
+                                    <p>Suspend stores, flag/hide reviews, audit client lists.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-tab" data-image="../screenshots/admin_dashboard.png" data-mobile="true">
+                                <div class="tab-icon">📱</div>
+                                <div class="tab-text">
+                                    <h4>Mobile Admin Layout</h4>
+                                    <p>System metrics and alerts optimized for mobile screens.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-viewport glass-card stagger-in" style="padding:0;">
+                            <img src="../screenshots/admin_dashboard_web.png" id="admin-viewport-img" alt="Admin Console View">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 11: TECHNOLOGY STACK ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">System Architecture</div>
+                    <h2 class="slide-title">State-of-the-Art Cross-Platform Stack</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="tech-grid">
+                        <div class="tech-card glass-card glow-cyan-hover stagger-in">
+                            <div class="tech-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                            </div>
+                            <h3>Clean Architecture</h3>
+                            <p>Strict decoupling of layers: UI Presentation (Cubits), Domain (pure rules & contracts), and Data (mock cache transitioning to Dio HTTP Client).</p>
+                        </div>
+                        <div class="tech-card glass-card glow-purple-hover stagger-in">
+                            <div class="tech-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                            </div>
+                            <h3>BLoC State Management</h3>
+                            <p>Powered by flutter_bloc. Reactively updates Cart quantities, comparison lists, and dark mode toggles with zero redraw overhead.</p>
+                        </div>
+                        <div class="tech-card glass-card glow-cyan-hover stagger-in">
+                            <div class="tech-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                            <h3>GoRouter Security Gate</h3>
+                            <p>Central routing configuration. Implements role checks and auto-redirect gates to restrict dashboards from unauthenticated sessions.</p>
+                        </div>
+                        <div class="tech-card glass-card glow-purple-hover stagger-in">
+                            <div class="tech-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                            </div>
+                            <h3>Decoupled DI Locator</h3>
+                            <p>Uses GetIt with Injectable generator. Allows mock repositories to be swapped with live remote REST APIs via single-line config modifications.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 12: BUSINESS VALUE ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Business Value & Revenue</div>
+                    <h2 class="slide-title">Marketplace Business Model & Monetization</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="biz-grid">
+                        <div class="biz-card glass-card glow-cyan-hover stagger-in">
+                            <div class="biz-metric orbitron-font"><span class="animate-num" data-target="8">0</span>%</div>
+                            <h3>Order Commission Fee</h3>
+                            <p>VoltLuxe collects a standardized commission fee on high-ticket laptop sales routed through the platform payment gateways.</p>
+                        </div>
+                        <div class="biz-card glass-card glow-purple-hover stagger-in">
+                            <div class="biz-metric orbitron-font">$<span class="animate-num" data-target="49">0</span></div>
+                            <h3>Seller Verification Tiers</h3>
+                            <p>Monthly subscription packages for retail stores. Gives them access to bulk inventory upload APIs, analytics metrics, and certified badge tags.</p>
+                        </div>
+                        <div class="biz-card glass-card glow-cyan-hover stagger-in">
+                            <div class="biz-metric orbitron-font"><span class="animate-num" data-target="1500">0</span>+</div>
+                            <h3>Platform Vouchers Issued</h3>
+                            <p>Encourages repeat purchases through loyalty rewards points redeemable as check-out discount vouchers, driving customer retention.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 13: ROADMAP ==================== -->
+            <section class="slide">
+                <div class="slide-header">
+                    <div class="slide-category">Roadmap</div>
+                    <h2 class="slide-title">Execution Milestones & Scale</h2>
+                </div>
+                <div class="slide-body">
+                    <div class="roadmap-timeline stagger-in">
+                        <div class="roadmap-line"></div>
+                        <div class="roadmap-step completed">
+                            <div class="roadmap-node"></div>
+                            <div class="roadmap-info">
+                                <span>Phase 1 (Completed)</span>
+                                <h3>Architecture Foundation</h3>
+                                <p>Presentation (Cubit), Domain contracts, and Data layer (in-memory mock persistent cache) initialized. Fully adaptive layouts.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-step active">
+                            <div class="roadmap-node"></div>
+                            <div class="roadmap-info">
+                                <span>Phase 2 (In Progress)</span>
+                                <h3>API Integration</h3>
+                                <p>Connecting configured Dio HTTP Client with live backend authentication endpoints and dynamic multi-seller product catalogs.</p>
+                            </div>
+                        </div>
+                        <div class="roadmap-step">
+                            <div class="roadmap-node"></div>
+                            <div class="roadmap-info">
+                                <span>Phase 3 (Q4 2026)</span>
+                                <h3>Escrow & Location Addons</h3>
+                                <p>Deploying physical outlet maps, local shipping carrier integrations, reviews moderation controls, and AR layout fitting.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slides 14 (Team) and 15 (Contact) removed by user request -->
+
+        </div>
+    </div>
+
+    <!-- Presentation Engine script -->
+    <script src="js/script.js"></script>
+</body>
+</html>
