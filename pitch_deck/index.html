@@ -5,39 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VoltLuxe Market - Premium Interactive Pitch Deck</title>
     <!-- CSS Design System -->
-    <link rel="stylesheet" href="css/style.css?v=1.0.7">
+    <link rel="stylesheet" href="css/style.css?v=1.0.8">
 </head>
 <body>
 
     <!-- HUD Overlay Progress Bar -->
     <div class="hud-progress-bar"></div>
 
-    <!-- HUD Brand Header -->
-    <div class="hud-branding">
-        <div class="hud-branding-logo"></div>
-        <span class="hud-branding-text">VoltLuxe</span>
-    </div>
+    <!-- Main Presentation Grid/Flex Layout -->
+    <div class="presentation-layout">
+        
+        <!-- Dedicated Header Space in Document Flow -->
+        <header class="deck-header">
+            <div class="hud-branding">
+                <div class="hud-branding-logo"></div>
+                <span class="hud-branding-text">VoltLuxe</span>
+            </div>
+        </header>
 
-    <!-- HUD Controls (Bottom Right Pagination & Navigation) -->
-    <div class="hud-controls">
-        <button class="nav-btn prev" title="Previous Slide (Left Arrow / Scroll Up)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-        </button>
-        <div class="slide-number"><span>01</span> / <span class="slide-number-total">13</span></div>
-        <button class="nav-btn next" title="Next Slide (Right Arrow / Space / Scroll Down)">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-        </button>
-    </div>
+        <!-- HUD Controls (Bottom Right Pagination & Navigation) -->
+        <div class="hud-controls">
+            <button class="nav-btn prev" title="Previous Slide (Left Arrow / Scroll Up)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <div class="slide-number"><span>01</span> / <span class="slide-number-total">13</span></div>
+            <button class="nav-btn next" title="Next Slide (Right Arrow / Space / Scroll Down)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
 
-    <!-- Main Deck Container -->
-    <div class="deck-container">
-        <div class="slides-wrapper">
+        <!-- Main Deck Container -->
+        <div class="deck-container">
+            <div class="slides-wrapper">
 
             <!-- ==================== SLIDE 1: COVER ==================== -->
             <section class="slide">
@@ -575,6 +580,7 @@
 
         </div>
     </div>
+    </div> <!-- .presentation-layout -->
 
     <!-- Presentation Engine script -->
     <script src="js/script.js"></script>
