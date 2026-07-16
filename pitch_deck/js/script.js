@@ -122,6 +122,27 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentTime = new Date().getTime();
         if (currentTime - lastScrollTime < transitionCooldown) return;
 
+        const activeSlide = document.querySelector('.slide.active');
+        if (activeSlide) {
+            const isScrollable = activeSlide.scrollHeight > activeSlide.clientHeight;
+            if (isScrollable) {
+                // If scrolling down, check if we have reached the bottom boundary
+                if (e.deltaY > 30) {
+                    const isAtBottom = Math.abs(activeSlide.scrollHeight - activeSlide.clientHeight - activeSlide.scrollTop) < 4;
+                    if (!isAtBottom) {
+                        return; // Let internal slide scrolling happen
+                    }
+                }
+                // If scrolling up, check if we have reached the top boundary
+                else if (e.deltaY < -30) {
+                    const isAtTop = activeSlide.scrollTop <= 1;
+                    if (!isAtTop) {
+                        return; // Let internal slide scrolling happen
+                    }
+                }
+            }
+        }
+
         if (e.deltaY > 30) {
             nextSlide();
             lastScrollTime = currentTime;
@@ -129,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
             prevSlide();
             lastScrollTime = currentTime;
         }
-    });
+    }, { passive: true });
 
     // Touch Swipe Gestures
     document.addEventListener('touchstart', (e) => {

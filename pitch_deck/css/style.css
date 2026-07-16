@@ -6,6 +6,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 :root {
+    --header-height: 80px;
+    
     /* Spacing System (8px Grid) */
     --space-4: 4px;
     --space-8: 8px;
@@ -77,7 +79,6 @@
 html, body {
     width: 100%;
     height: 100%;
-    overflow: hidden;
     background-color: var(--bg-color);
     color: var(--text-primary);
     font-family: 'Outfit', sans-serif;
@@ -90,7 +91,6 @@ html, body {
     flex-direction: column;
     width: 100vw;
     min-height: 100dvh;
-    overflow: hidden;
     background-color: var(--bg-color);
     position: relative;
 }
@@ -131,7 +131,7 @@ html, body {
 .deck-container {
     position: relative;
     width: 100%;
-    height: 100%;
+    flex-grow: 1;
     overflow: hidden;
 }
 
@@ -146,13 +146,13 @@ html, body {
 .slide {
     flex-shrink: 0;
     width: 100vw;
-    min-height: 100% !important;
+    min-height: calc(100dvh - var(--header-height));
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
-    padding: clamp(80px, 10vh, 120px) clamp(24px, 5vw, 64px) clamp(48px, 8vh, 80px) !important;
+    padding: clamp(80px, 10vh, 120px) clamp(24px, 5vw, 64px) clamp(48px, 8vh, 80px);
     box-sizing: border-box;
     overflow-y: auto;
     overflow-x: hidden;
@@ -174,25 +174,25 @@ html, body {
    Navigation Overlays (HUD)
    ========================================================================== */
 .hud-progress-bar {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     height: 4px;
     background: var(--primary-gradient);
     width: 0%;
-    z-index: 100;
+    z-index: 1001;
     transition: width var(--transition-medium);
     box-shadow: 0 0 10px var(--primary-color);
 }
 
 .hud-controls {
-    position: absolute;
+    position: fixed;
     bottom: var(--space-24);
     right: var(--space-32);
     display: flex;
     align-items: center;
     gap: var(--space-16);
-    z-index: 99;
+    z-index: 1000;
 }
 
 .nav-btn {
@@ -355,12 +355,14 @@ html, body {
 }
 
 .slide-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
     flex-grow: 1;
     width: 100%;
     max-width: 1200px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     align-self: center;
     position: relative;
 }
@@ -1450,9 +1452,6 @@ html, body {
 
 /* Responsive & Mobile Optimization System */
 @media (max-width: 1024px) {
-    .slide {
-        padding: var(--space-48) var(--space-40);
-    }
     .cover-title {
         font-size: 3rem;
     }
@@ -1472,6 +1471,9 @@ html, body {
 }
 
 @media (max-width: 768px) {
+    :root {
+        --header-height: 60px;
+    }
     /* Prevent horizontal scroll globally */
     .deck-container, .slides-wrapper {
         overflow-x: hidden !important;
