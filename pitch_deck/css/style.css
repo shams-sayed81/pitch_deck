@@ -90,7 +90,7 @@ html, body {
     display: flex;
     flex-direction: column;
     width: 100vw;
-    min-height: 100dvh;
+    height: 100dvh;
     background-color: var(--bg-color);
     position: relative;
 }
@@ -131,7 +131,7 @@ html, body {
 .deck-container {
     position: relative;
     width: 100%;
-    flex-grow: 1;
+    height: calc(100dvh - var(--header-height));
     overflow: hidden;
 }
 
