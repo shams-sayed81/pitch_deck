@@ -1449,7 +1449,7 @@ html, body {
 @media (max-width: 768px) {
     /* Enable slide scrolling on mobile so stacked contents are fully readable */
     .slide {
-        padding: 96px var(--space-20) 96px var(--space-20) !important;
+        padding: 100px var(--space-20) 90px var(--space-20) !important;
         justify-content: flex-start;
         align-items: stretch;
         overflow-y: auto;
